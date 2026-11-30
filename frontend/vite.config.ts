@@ -5,10 +5,10 @@ export default defineConfig({
   plugins: [react()],
   server: {
     host: "127.0.0.1",
-    port: 5173,
+    port: 5194,
     proxy: {
-      "/api": "http://127.0.0.1:8080",
-      "/uploads": "http://127.0.0.1:8080",
+      "/api": "http://127.0.0.1:8094",
+      "/uploads": "http://127.0.0.1:8094",
     },
   },
 });
