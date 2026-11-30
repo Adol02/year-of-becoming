@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #211f23;
+  background: #e4e1db;
+  font-family: "DM Sans", "Helvetica Neue", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(232, 196, 106, 0.18), transparent 28%),
+    radial-gradient(circle at 90% 0%, rgba(40, 60, 121, 0.06), transparent 26%),
+    #e4e1db;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: #e8c46a;
+  color: #211f23;
+}
+
+.sheet {
+  position: relative;
+  margin: 0 auto;
+  min-height: 100vh;
+  max-width: 1440px;
+  background: #faf9f6;
+  overflow-x: clip;
+}
+
+@media (min-width: 1480px) {
+  .sheet {
+    margin-top: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 30px 80px rgba(33, 31, 35, 0.08);
+  }
+}
+
+.film {
+  filter: saturate(0.78) contrast(1.04) sepia(0.16);
+}
+
+.torn {
+  clip-path: polygon(
+    0% 2%,
+    6% 0%,
+    14% 1.5%,
+    28% 0%,
+    46% 1.8%,
+    63% 0%,
+    80% 1.4%,
+    100% 0%,
+    100% 97%,
+    92% 100%,
+    74% 98%,
+    58% 100%,
+    40% 97.5%,
+    22% 100%,
+    8% 98%,
+    0% 100%
+  );
+}
+
+.line-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(33, 31, 35, 0.2);
+  background: transparent;
+  padding: 0.55rem 0;
+  font: inherit;
+  color: inherit;
+  outline: none;
+}
+
+.line-input:focus {
+  border-bottom-color: #283c79;
+}
+
+textarea.line-input {
+  border: 1px solid rgba(33, 31, 35, 0.12);
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.book {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #24356e;
+  padding: 12px 12px 16px;
+  border-radius: 3px 10px 10px 3px;
+  box-shadow:
+    0 28px 60px rgba(33, 31, 35, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.page {
+  background:
+    linear-gradient(90deg, rgba(40, 60, 121, 0.07), transparent 22%),
+    linear-gradient(#fffdf8, #f3efe6);
+  min-height: 280px;
+}
+
+.page.left {
+  border-radius: 2px 0 0 2px;
+  box-shadow: inset -18px 0 24px rgba(36, 53, 110, 0.08);
+}
+
+.page.right {
+  border-radius: 0 2px 2px 0;
+  box-shadow: inset 18px 0 24px rgba(36, 53, 110, 0.08);
+}
+
+.scribble {
+  stroke-dasharray: 460;
+  stroke-dashoffset: 460;
+  animation: draw 1.5s ease forwards 0.35s;
+}
+
+.scroll-cue span {
+  animation: bob 1.6s ease-in-out infinite;
+}
+
+.float-slow {
+  animation: floaty 7s ease-in-out infinite;
+}
+
+.lined {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(40, 60, 121, 0.16) 32px
+  );
+  line-height: 32px;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  z-index: 30;
+}
+
+.confetti-bit {
+  position: absolute;
+  top: -16px;
+  width: 8px;
+  height: 12px;
+  animation: fall 1.15s ease-in forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes floaty {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(200deg);
+    opacity: 0.15;
+  }
+}
+
+@media (max-width: 720px) {
+  .book {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .page.left,
+  .page.right {
+    border-radius: 2px;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scribble {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .scroll-cue span,
+  .float-slow,
+  .confetti-bit {
+    animation: none;
+  }
+}
