@@ -13,17 +13,18 @@ The birthday date in the seed data is a placeholder, **15 December 2026**. Chang
 
 ## Run it locally
 
-Start PostgreSQL and create the database:
+Start PostgreSQL with Docker. It is published on port 5434 so it does not take the usual 5432:
+
+```bash
+docker compose up -d
+```
+
+If PostgreSQL is already installed on your machine and listening on 5432, create the database there and point the API at it:
 
 ```bash
 sudo -u postgres psql -c "CREATE USER chapter25 WITH PASSWORD 'chapter25';"
 sudo -u postgres psql -c "CREATE DATABASE chapter25 OWNER chapter25;"
-```
-
-Or, if you have Docker:
-
-```bash
-docker compose up -d
+export DB_URL=jdbc:postgresql://localhost:5432/chapter25
 ```
 
 Start the API from `backend`:
@@ -41,7 +42,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173).
+Open [http://localhost:5194](http://localhost:5194). The API listens on port 8094. If you start PostgreSQL with Docker Compose, it is published on port 5434.
 
 The first time the API starts, if `ADMIN_PASSWORD` is not set, it writes a password to `backend/.secrets/admin-password`. Sign in at `/admin/login` with the username `hareni` and that password. The JWT signing secret is written to `backend/.secrets/jwt-secret` the same way. Neither file is committed.
 
@@ -49,13 +50,13 @@ The first time the API starts, if `ADMIN_PASSWORD` is not set, it writes a passw
 
 | Variable | Purpose | Local default |
 | --- | --- | --- |
-| `DB_URL` | JDBC URL | `jdbc:postgresql://localhost:5432/chapter25` |
+| `DB_URL` | JDBC URL | `jdbc:postgresql://localhost:5434/chapter25` |
 | `DB_USERNAME` | Database user | `chapter25` |
 | `DB_PASSWORD` | Database password | `chapter25` |
 | `ADMIN_USERNAME` | Desk username | `hareni` |
 | `ADMIN_PASSWORD` | Desk password | generated into `.secrets` |
 | `JWT_SECRET` | At least 32 characters | generated into `.secrets` |
-| `CORS_ORIGINS` | Allowed site origins | localhost ports 5173 |
+| `CORS_ORIGINS` | Allowed site origins | `http://localhost:5194` and `http://127.0.0.1:5194` |
 | `UPLOAD_DIR` | Local photograph folder | `./uploads` |
 | `STORAGE` | `local` or `s3` | `local` |
 | `S3_BUCKET` | Bucket name when `STORAGE=s3` | empty |

@@ -7,7 +7,7 @@ public class AppProperties {
     private String jwtSecret = "";
     private String adminUsername = "hareni";
     private String adminPassword = "";
-    private String corsOrigins = "http://localhost:5173,http://127.0.0.1:5173";
+    private String corsOrigins = "http://localhost:5194,http://127.0.0.1:5194";
     private String uploadDir = "./uploads";
     private String storage = "local";
     private final S3 s3 = new S3();
