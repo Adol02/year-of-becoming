@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: chapter25
+      POSTGRES_PASSWORD: chapter25
+      POSTGRES_DB: chapter25
+    ports:
+      - "5432:5432"
+    volumes:
+      - chapter25-data:/var/lib/postgresql/data
+
+volumes:
+  chapter25-data:
